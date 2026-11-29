@@ -8,6 +8,8 @@ const props = defineProps({
     availableMinutes: { type: Number, default: 0 },
     plannedMinutes: { type: Number, default: 0 },
     leftMinutes: { type: Number, default: 0 },
+    dueNowMinutes: { type: Number, default: 0 },
+    overloaded: { type: Boolean, default: false },
     settingsUrl: String,
     createUrl: String,
 });

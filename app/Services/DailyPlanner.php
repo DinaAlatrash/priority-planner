@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+
 use App\Models\Task;
 use Illuminate\Support\Collection;
 
@@ -47,12 +48,18 @@ class DailyPlanner
             }
         }
 
+        $dueNowMinutes = (int) $open
+            ->filter(fn (Task $task) => $task->deadline !== null && $task->deadline->lte(now()->endOfDay()))
+            ->sum('estimated_minutes');
+
         return [
             'planned' => $planned,
             'skipped' => $skipped,
             'available_minutes' => $availableMinutes,
             'planned_minutes' => $used,
             'left_minutes' => $availableMinutes - $used,
+            'due_now_minutes' => $dueNowMinutes,
+            'overloaded' => $dueNowMinutes > $availableMinutes,
         ];
     }
 
