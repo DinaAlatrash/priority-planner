@@ -22,6 +22,8 @@ class TodayController extends Controller
             'availableMinutes' => $plan['available_minutes'],
             'plannedMinutes' => $plan['planned_minutes'],
             'leftMinutes' => $plan['left_minutes'],
+            'dueNowMinutes' => $plan['due_now_minutes'],
+            'overloaded' => $plan['overloaded'],
             'settingsUrl' => route('settings.show'),
         ]);
     }

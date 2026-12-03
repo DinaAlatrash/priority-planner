@@ -8,6 +8,8 @@ const props = defineProps({
     availableMinutes: { type: Number, default: 0 },
     plannedMinutes: { type: Number, default: 0 },
     leftMinutes: { type: Number, default: 0 },
+    dueNowMinutes: { type: Number, default: 0 },
+    overloaded: { type: Boolean, default: false },
     settingsUrl: String,
     createUrl: String,
 });
@@ -38,12 +40,22 @@ const hasTasks = computed(() => props.planned.length + props.skipped.length > 0)
 function skipNote(task) {
     return `Needs ${formatMinutes(task.estimated_minutes)}, but only ${formatMinutes(props.leftMinutes)} left`;
 }
+const overloadMessage = computed(
+    () =>
+        `Overdue and due-today tasks need ${formatMinutes(props.dueNowMinutes)}, but you have ${formatMinutes(props.availableMinutes)}.`
+);
 </script>
 
 <template>
     <div class="page">
         <h1>Today</h1>
         <p class="date">{{ today }}</p>
+
+        <div v-if="overloaded" class="warning" role="alert">
+            <strong>Your day is too full.</strong>
+            {{ overloadMessage }}
+            Open a task and change its deadline to postpone it.
+        </div>
 
         <section class="summary">
             <div class="stats">
@@ -62,7 +74,7 @@ function skipNote(task) {
             </div>
 
             <div class="bar">
-                <div class="fill" :style="{ width: percent + '%' }"></div>
+                 <div class="fill" :class="{ over: overloaded }" :style="{ width: percent + '%' }"></div>
             </div>
 
             <a :href="settingsUrl" class="change">Change available hours</a>
@@ -200,5 +212,18 @@ h2 {
     font-size: 12px;
     color: var(--level-medium);
     margin: -4px 0 12px;
+}
+.warning {
+    background: var(--priority-high-bg);
+    border: 1px solid var(--priority-high);
+    color: var(--priority-high-text);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+}
+.fill.over {
+    background: var(--priority-high);
 }
 </style>

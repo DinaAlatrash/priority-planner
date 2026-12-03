@@ -59,6 +59,8 @@ if (el) {
             availableMinutes: Number(el.dataset.availableMinutes),
             plannedMinutes: Number(el.dataset.plannedMinutes),
             leftMinutes: Number(el.dataset.leftMinutes),
+            dueNowMinutes: Number(el.dataset.dueNowMinutes),
+            overloaded: el.dataset.overloaded === '1',
             settingsUrl: el.dataset.settingsUrl,
             createUrl: el.dataset.createUrl,
         }).mount(el);
