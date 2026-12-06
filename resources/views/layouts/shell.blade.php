@@ -7,11 +7,19 @@
     @stack('head')
     @vite(['resources/js/app.js'])
     <style>
-        .shell { display: flex; min-height: 100vh; }
+             .shell { display: flex; min-height: 100vh; }
         .main { flex: 1; min-width: 0; }
-        #sidebar { flex: 0 0 auto; }
+        #sidebar {
+            flex: 0 0 auto;
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            height: 100vh;
+            height: 100dvh;
+        }
         @media (max-width: 720px) {
             .shell { flex-direction: column; }
+            #sidebar { height: auto; width: 100%; z-index: 20; }
         }
     </style>
 </head>
@@ -21,6 +29,7 @@
              data-user-name="{{ auth()->user()->name }}"
              data-tasks-url="{{ route('tasks.index') }}"
              data-today-url="{{ route('today.show') }}"
+             data-calendar-url="{{ route('calendar.show') }}"
              data-board-url="{{ route('tasks.board') }}"
              data-create-url="{{ route('tasks.create') }}"
              data-settings-url="{{ route('settings.show') }}"

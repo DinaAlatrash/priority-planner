@@ -5,6 +5,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\SubtaskController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TodayController;
+use App\Http\Controllers\CalendarController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -38,4 +39,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/settings', [SettingsController::class, 'show'])->name('settings.show');
     Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::get('/today', [TodayController::class, 'show'])->name('today.show');
+    Route::get('/calendar', [CalendarController::class, 'show'])->name('calendar.show');
 });
