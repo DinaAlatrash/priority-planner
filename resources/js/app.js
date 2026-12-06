@@ -7,6 +7,7 @@ import TaskShow from './pages/TaskShow.vue';
 import TaskBoard from './pages/TaskBoard.vue';
 import SettingsPage from './pages/SettingsPage.vue';
 import TodayPage from './pages/TodayPage.vue';
+import CalendarPage from './pages/CalendarPage.vue';
 
 const sidebarEl = document.getElementById('sidebar');
 
@@ -14,6 +15,7 @@ if (sidebarEl) {
     createApp(Sidebar, {
         userName: sidebarEl.dataset.userName,
         todayUrl: sidebarEl.dataset.todayUrl,
+        calendarUrl: sidebarEl.dataset.calendarUrl,
         tasksUrl: sidebarEl.dataset.tasksUrl,
         boardUrl: sidebarEl.dataset.boardUrl,
         createUrl: sidebarEl.dataset.createUrl,
@@ -63,6 +65,11 @@ if (el) {
             overloaded: el.dataset.overloaded === '1',
             settingsUrl: el.dataset.settingsUrl,
             createUrl: el.dataset.createUrl,
+        }).mount(el);
+            } else if (el.dataset.page === 'calendar') {
+        createApp(CalendarPage, {
+            week: JSON.parse(el.dataset.week),
+            baseUrl: el.dataset.baseUrl,
         }).mount(el);
     } else {
         createApp(App).mount(el);

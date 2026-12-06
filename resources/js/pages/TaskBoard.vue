@@ -191,7 +191,7 @@ h2 {
 .moves button:hover {
     filter: brightness(0.92);
 }
-@media (max-width: 720px) {
+@media (max-width: 960px) {
     .columns {
         grid-template-columns: 1fr;
     }

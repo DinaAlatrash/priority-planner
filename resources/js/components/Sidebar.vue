@@ -4,6 +4,7 @@ import { computed } from 'vue';
 const props = defineProps({
     userName: String,
     todayUrl: String,
+    calendarUrl: String,
     tasksUrl: String,
     boardUrl: String,
     createUrl: String,
@@ -20,6 +21,12 @@ const links = computed(() => [
         href: props.todayUrl,
         icon: 'M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3L4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',
         active: path === '/today',
+    },
+        {
+        label: 'Calendar',
+        href: props.calendarUrl,
+        icon: 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+        active: path === '/calendar',
     },
     {
         label: 'Tasks',
@@ -97,7 +104,8 @@ const links = computed(() => [
 <style scoped>
 .sidebar {
     width: 220px;
-    min-height: 100vh;
+    height: 100%;
+    overflow-y: auto;
     box-sizing: border-box;
     background: var(--pink-bg);
     border-right: 1px solid var(--pink-line);
@@ -221,9 +229,12 @@ button:hover {
 @media (max-width: 720px) {
     .sidebar {
         width: 100%;
+        max-width: 100%;
         min-height: 0;
+        height: auto;
+        overflow: visible;
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
             "brand footer"
             "nav nav";
@@ -234,6 +245,7 @@ button:hover {
         grid-area: brand;
         display: flex;
         align-items: center;
+        min-width: 0;
         font-size: 16px;
         padding: 12px 14px;
         border-radius: 0;
@@ -250,15 +262,20 @@ button:hover {
     }
     nav {
         grid-area: nav;
+        display: flex;
         flex-direction: row;
+        flex-wrap: wrap;
         gap: 6px;
         padding: 8px;
+        min-width: 0;
     }
     nav a {
-        flex: 1;
+        flex: 1 1 auto;
         justify-content: center;
-        padding: 8px 6px;
+        gap: 6px;
+        padding: 8px 10px;
         font-size: 13px;
+        white-space: nowrap;
     }
     nav a.active {
         box-shadow: inset 0 -3px 0 var(--pink);
@@ -286,6 +303,16 @@ button:hover {
         width: auto;
         padding: 6px 10px;
         font-size: 12px;
+    }
+}
+@media (max-width: 420px) {
+    nav a {
+        padding: 8px;
+        font-size: 12px;
+    }
+    .icon {
+        width: 16px;
+        height: 16px;
     }
 }
 </style>
