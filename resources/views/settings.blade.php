@@ -5,7 +5,7 @@
 @section('content')
 <div id="app"
      data-page="settings"
-     data-available-hours="{{ $availableHours }}"
+     data-weekly-hours="{{ json_encode($weeklyHours) }}"
      data-update-url="{{ route('settings.update') }}"
      data-csrf="{{ csrf_token() }}"></div>
 @endsection
