@@ -17,9 +17,8 @@ class WeekCalendar
         $this->calculator = new PriorityCalculator();
     }
 
-    public function build(Collection $tasks, float $availableHours, Carbon $date): array
+    public function build(Collection $tasks, array $weeklyHours, Carbon $date): array
     {
-        $availableMinutes = (int) round($availableHours * 60);
         $weekStart = $date->copy()->startOfWeek(self::WEEK_STARTS_ON);
         $today = now()->startOfDay();
 
@@ -37,8 +36,10 @@ class WeekCalendar
             ->sort(fn (Task $a, Task $b) => $this->compare($a, $b))
             ->values();
 
-        $days = collect(range(0, 6))->map(function (int $offset) use ($tasks, $weekStart, $today, $availableMinutes) {
+        $days = collect(range(0, 6))->map(function (int $offset) use ($tasks, $weekStart, $today, $weeklyHours) {
             $day = $weekStart->copy()->addDays($offset);
+
+            $availableMinutes = (int) round(((float) ($weeklyHours[$day->dayOfWeek] ?? 0)) * 60);
 
             $dayTasks = $tasks
                 ->filter(fn (Task $task) => $task->deadline !== null
@@ -60,6 +61,7 @@ class WeekCalendar
                 'tasks' => $dayTasks,
                 'minutes' => $minutes,
                 'open_count' => $open->count(),
+                'available_minutes' => $availableMinutes,
                 'load' => $this->load($minutes, $availableMinutes),
             ];
         });
@@ -75,7 +77,6 @@ class WeekCalendar
                 'planned_minutes' => $days->sum('minutes'),
                 'busiest' => ($busiest && $busiest['minutes'] > 0) ? $busiest['full'] : null,
             ],
-            'available_minutes' => $availableMinutes,
             'week_start' => $weekStart->toDateString(),
             'week_end' => $weekStart->copy()->addDays(6)->toDateString(),
             'previous_week' => $weekStart->copy()->subWeek()->toDateString(),
@@ -112,11 +113,12 @@ class WeekCalendar
 
     private function load(int $minutes, int $availableMinutes): string
     {
+        if ($availableMinutes <= 0) {
+            return $minutes > 0 ? 'over' : 'rest';
+        }
+
         if ($minutes === 0) {
             return 'free';
-        }
-        if ($availableMinutes <= 0) {
-            return 'over';
         }
 
         $ratio = $minutes / $availableMinutes;

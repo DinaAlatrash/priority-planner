@@ -48,9 +48,9 @@ if (el) {
             indexUrl: el.dataset.indexUrl,
             csrfToken: el.dataset.csrf,
         }).mount(el);
-         } else if (el.dataset.page === 'settings') {
+            } else if (el.dataset.page === 'settings') {
         createApp(SettingsPage, {
-            availableHours: Number(el.dataset.availableHours),
+            weeklyHours: JSON.parse(el.dataset.weeklyHours),
             updateUrl: el.dataset.updateUrl,
             csrfToken: el.dataset.csrf,
         }).mount(el);

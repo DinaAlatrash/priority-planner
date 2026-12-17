@@ -14,7 +14,9 @@ class TodayController extends Controller
         $tasks = $user->tasks()
             ->get(['id', 'title', 'estimated_minutes', 'importance', 'status', 'deadline']);
 
-        $plan = (new DailyPlanner())->plan($tasks, (float) $user->available_hours);
+        $todayHours = $user->weeklyHours()[now()->dayOfWeek];
+
+        $plan = (new DailyPlanner())->plan($tasks, (float) $todayHours);
 
         return view('today', [
             'planned' => $plan['planned'],

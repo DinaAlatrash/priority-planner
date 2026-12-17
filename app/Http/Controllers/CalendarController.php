@@ -26,7 +26,7 @@ class CalendarController extends Controller
         $tasks = $user->tasks()
             ->get(['id', 'title', 'estimated_minutes', 'importance', 'status', 'deadline']);
 
-        $week = (new WeekCalendar())->build($tasks, (float) $user->available_hours, $date);
+        $week = (new WeekCalendar())->build($tasks, $user->weeklyHours(), $date);
 
         return view('calendar', [
             'week' => $week,

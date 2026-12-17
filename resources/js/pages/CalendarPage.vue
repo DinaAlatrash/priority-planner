@@ -13,6 +13,7 @@ const loadText = {
     busy: 'Busy day',
     almost: 'Almost full',
     over: 'Too full',
+    rest: 'Rest day',
 };
 
 function formatMinutes(total) {
@@ -55,8 +56,8 @@ const previousUrl = computed(() => `${props.baseUrl}?week=${props.week.previous_
 const nextUrl = computed(() => `${props.baseUrl}?week=${props.week.next_week}`);
 
 function percent(item) {
-    if (props.week.available_minutes <= 0) return item.minutes > 0 ? 100 : 0;
-    return Math.min(100, Math.round((item.minutes / props.week.available_minutes) * 100));
+    if (item.available_minutes <= 0) return item.minutes > 0 ? 100 : 0;
+    return Math.min(100, Math.round((item.minutes / item.available_minutes) * 100));
 }
 </script>
 
@@ -91,6 +92,7 @@ function percent(item) {
             <span class="busy">Busy</span>
             <span class="almost">Almost full</span>
             <span class="over">Too full</span>
+            <span class="rest">Rest day</span>
         </div>
 
         <div class="strip">
@@ -113,7 +115,7 @@ function percent(item) {
         <div class="banner" :class="day.load">
             <div>
                 <strong>{{ day.full }}<template v-if="day.is_today"> · Today</template></strong>
-                <div>{{ day.open_count }} task{{ day.open_count === 1 ? '' : 's' }} · {{ formatMinutes(day.minutes) }} of {{ formatMinutes(week.available_minutes) }}</div>
+                               <div>{{ day.open_count }} task{{ day.open_count === 1 ? '' : 's' }} · {{ formatMinutes(day.minutes) }} of {{ formatMinutes(day.available_minutes) }}</div>
             </div>
             <strong class="state">{{ loadText[day.load] }}</strong>
         </div>
@@ -243,6 +245,7 @@ h1 {
 .busy { --bg-tone: #f6e8b0; --bar-tone: #d4af2c; }
 .almost { --bg-tone: #f9d9b3; --bar-tone: #d98a3d; }
 .over { --bg-tone: #f3c6c2; --bar-tone: #c0504d; }
+.rest { --bg-tone: #f1d3dc; --bar-tone: #d98aa5; }
 .strip {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));

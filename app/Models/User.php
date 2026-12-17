@@ -35,4 +35,22 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+
+        public function availabilities(): HasMany
+    {
+        return $this->hasMany(Availability::class);
+    }
+
+    public function weeklyHours(): array
+    {
+        $default = (float) $this->available_hours;
+        $saved = $this->availabilities()->pluck('hours', 'weekday');
+
+        $hours = [];
+        for ($day = 0; $day <= 6; $day++) {
+            $hours[$day] = $saved->has($day) ? (float) $saved[$day] : $default;
+        }
+
+        return $hours;
+    }
 }

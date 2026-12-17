@@ -104,6 +104,9 @@ const overloadMessage = computed(
                     <p class="note">{{ skipNote(task) }}</p>
                 </div>
             </section>
+            <p v-if="availableMinutes === 0" class="rest-note">
+            Today is a rest day in your settings. <a :href="settingsUrl">Change your hours</a>
+        </p>
         </template>
     </div>
 </template>
@@ -225,5 +228,17 @@ h2 {
 }
 .fill.over {
     background: var(--priority-high);
+}
+.rest-note {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin: -8px 0 18px;
+}
+.rest-note a {
+    color: var(--pink-dark);
+    font-weight: 600;
 }
 </style>
