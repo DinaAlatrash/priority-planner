@@ -8,6 +8,8 @@ const props = defineProps({
     editUrl: String,
     deleteUrl: String,
     subtaskStoreUrl: String,
+    subtaskSuggestUrl: String,
+    subtaskBulkUrl: String,
     csrfToken: String,
 });
 
@@ -65,9 +67,11 @@ function submitDelete() {
             <dd>{{ statusText }}</dd>
         </dl>
 
-            <SubtaskList
+         <SubtaskList
             :initial-subtasks="task.subtasks ?? []"
             :store-url="subtaskStoreUrl"
+            :suggest-url="subtaskSuggestUrl"
+            :bulk-url="subtaskBulkUrl"
             :csrf-token="csrfToken"
         />
 

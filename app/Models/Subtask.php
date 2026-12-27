@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable([
     'task_id',
     'title',
+    'estimated_minutes',
     'is_done',
 ])]
 class Subtask extends Model
@@ -17,6 +18,7 @@ class Subtask extends Model
     {
         return [
             'is_done' => 'boolean',
+            'estimated_minutes' => 'integer',
         ];
     }
 

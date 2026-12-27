@@ -40,6 +40,8 @@ if (el) {
             editUrl: el.dataset.editUrl,
             deleteUrl: el.dataset.deleteUrl,
             subtaskStoreUrl: el.dataset.subtaskStoreUrl,
+            subtaskSuggestUrl: el.dataset.subtaskSuggestUrl,
+            subtaskBulkUrl: el.dataset.subtaskBulkUrl,
             csrfToken: el.dataset.csrf,
         }).mount(el);
     } else if (el.dataset.page === 'tasks-board') {

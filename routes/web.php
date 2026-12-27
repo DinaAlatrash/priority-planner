@@ -6,6 +6,7 @@ use App\Http\Controllers\SubtaskController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TodayController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\SubtaskSuggestionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,6 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/tasks/{task}/subtasks', [SubtaskController::class, 'store'])->name('subtasks.store');
     Route::patch('/subtasks/{subtask}', [SubtaskController::class, 'update'])->name('subtasks.update');
     Route::delete('/subtasks/{subtask}', [SubtaskController::class, 'destroy'])->name('subtasks.destroy');
+    Route::post('/tasks/{task}/subtasks/suggest', [SubtaskSuggestionController::class, 'suggest'])->middleware('throttle:ai')->name('subtasks.suggest');
+    Route::post('/tasks/{task}/subtasks/bulk', [SubtaskSuggestionController::class, 'store'])->name('subtasks.bulk');
     Route::get('/settings', [SettingsController::class, 'show'])->name('settings.show');
     Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::get('/today', [TodayController::class, 'show'])->name('today.show');
